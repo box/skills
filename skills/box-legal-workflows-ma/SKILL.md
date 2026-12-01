@@ -45,15 +45,15 @@ Grant the least privilege on specific folders. Follow the role and external-shar
 | Audit/verify access | `list_item_collaborations` | Before and after external changes |
 | Find docs | `search_files_keyword` | Scope with `ancestor_folder_id` |
 | Due-diligence Q&A | `ai_qa_multi_file` | Cross-document; surface citations |
-| Extract terms | `ai_extract_structured_from_fields_enhanced` | Persist with `set_file_metadata` |
+| Extract terms | `ai_extract_structured_from_fields` | Persist with `set_file_metadata` |
 | Classify submissions | `ai_qa_single_file` | Then `copy_file` into the right folder |
 
 ## Workflow
 
 1. **Setup**: create the folder tree → grant internal access with `create_collaboration`. **[CONFIRM: structure, emails/roles]**
 2. **Populate**: `upload_file`/`copy_file`; classify submissions with `ai_qa_single_file`, then `copy_file` into the right category folder.
-3. **External access**: `list_item_collaborations` (audit) → **[CONFIRM: who, folders, permission, expiration]** → `create_collaboration` or `add_folder_shared_link` → `list_item_collaborations` (verify).
-4. **Due diligence**: `search_files_keyword` (folder-scoped) → `ai_qa_multi_file` → present the answer with citations; `ai_extract_structured_from_fields_enhanced` for terms → `set_file_metadata` to persist.
+3. **External access**: Inspect direct and inherited collaborations and current shared links on the target folder. Confirm the bidder's Box identity, target folder, role, and expiration. Apply the approved change, then read back collaborations and link settings. Resolve any broader exposure before reporting that access is limited to the approved audience.
+4. **Due diligence**: Run folder-scoped search and use `ai_qa_multi_file` to compare the sources with citations. Flag truncated or unprocessed files. Extract terms with `ai_extract_structured_from_fields`, then persist verified findings with `set_file_metadata`.
 
 ## Legal guardrails
 
