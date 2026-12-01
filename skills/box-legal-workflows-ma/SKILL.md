@@ -52,7 +52,7 @@ Grant the least privilege on specific folders. Follow the role and external-shar
 
 1. **Setup**: create the folder tree → grant internal access with `create_collaboration`. **[CONFIRM: structure, emails/roles]**
 2. **Populate**: `upload_file`/`copy_file`; classify submissions with `ai_qa_single_file`, then `copy_file` into the right category folder.
-3. **External access**: Inspect direct and inherited collaborations and current shared links on the target folder. Confirm the bidder's Box identity, target folder, role, and expiration. Apply the approved change, then read back collaborations and link settings. Resolve any broader exposure before reporting that access is limited to the approved audience.
+3. **External access**: Inspect direct and inherited collaborations and current shared links on the target folder. Confirm the bidder's Box identity, target folder, role, and expiration. Before granting access, check that the active tools can enforce the approved expiration. If expiration is set separately, use the returned collaboration ID and the runtime tool's item-collaboration kind for a folder. Read back the role, expiration, and link settings before reporting success. Resolve any broader exposure before reporting that access is limited to the approved audience.
 4. **Due diligence**: Run folder-scoped search and use `ai_qa_multi_file` to compare the sources with citations. Flag truncated or unprocessed files. Extract terms with `ai_extract_structured_from_fields`, then persist verified findings with `set_file_metadata`.
 
 ## Legal guardrails
