@@ -37,13 +37,17 @@ To install a specific skill, use its name from the catalog:
 npx skills add box/skills --skill box-sdk-development
 ```
 
-For a legal workflow, also install its required foundation skills. For example:
+For contract review, install the workflow skill and its two dependencies:
 
 ```bash
 npx skills add box/skills --skill box-mcp
 npx skills add box/skills --skill box-legal-workflows
 npx skills add box/skills --skill box-legal-workflows-contract
 ```
+
+### Migrate from the generic Box skill
+
+Replace an existing `box` skill install with the skills that match your work. For routine Box content and Hub operations, use `box-mcp` and the [Box MCP tool reference](https://docs.box.com/en/box-mcp/tools). For integrations with [webhooks](https://developer.box.com/guides/webhooks) or [events](https://developer.box.com/guides/events), use `box-sdk-development`. Use `box-cli` for command-line work and `box-integration-best-practices` to review integrations.
 
 Browse the [Box skills listing](https://skills.sh/box/skills) for installation options.
 
@@ -132,7 +136,7 @@ Each skill lives in `skills/<skill-name>/`:
 - `SKILL.md` — Required manifest with a name, description, and task instructions.
 - `references/` — Optional detailed guidance, such as SDK-specific instructions or Box capability references.
 
-The `box-cli`, `box-mcp`, and `box-integration-best-practices` skills keep their instructions in a single `SKILL.md`. Other skills use references or guidance from related skills as needed. CLI syntax comes from installed command help; MCP tool names and inputs come from runtime discovery; SDK methods must match the installed SDK version.
+The SDK skill includes language and workflow references. The legal skills use `box-mcp` and shared legal guidance. CLI syntax comes from installed command help; MCP tool names and inputs come from runtime discovery; SDK methods must match the installed SDK version.
 
 ## Contributing
 

@@ -27,33 +27,33 @@ For contracts with metadata, use `search_files_metadata` with the firm's actual 
 - Expiring window: `expiration_date >= 'YYYY-MM-DD' AND expiration_date <= 'YYYY-MM-DD' AND status = 'active'`
 - By counterparty / rating: `counterparty_name = 'Acme Corp'` · `risk_rating = 'High'`
 
-For untagged contracts, use `search_files_keyword` with applicable date filters.
+For an execution or expiration report, a keyword search can identify candidates; its date filters apply to Box file timestamps. When the requested coverage includes untagged contracts, inventory the scoped folder and verify dates from contract content with citations. Reuse verified dates, and report unreadable or unverified items separately.
 
 ## Tool selection
 
 
 | Contract task               | Tool                                           | Notes                                                                      |
 | --------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
-| Find new contracts (date)   | `search_files_metadata`                        | Query `execution_date`; fall back to `search_files_keyword` if no metadata |
+| Find new contracts (date)   | `search_files_metadata`                        | Query `execution_date`; verify dates from content for untagged contracts |
 | Find expiring               | `search_files_metadata`                        | Query `expiration_date` within 30/60/90 days                               |
 | Compare to template         | `ai_qa_multi_file`                             | Contract + firm template in one call                                       |
 | Extract metadata (template) | `ai_extract_structured_from_metadata_template` | If a template exists                                                       |
-| Extract metadata (custom)   | `ai_extract_structured_from_fields_enhanced`   | Define fields at runtime                                                   |
+| Extract metadata (custom)   | `ai_extract_structured_from_fields`   | Define fields at runtime                                                   |
 | Write metadata              | `set_file_metadata`                            | Persist extracted/confirmed fields                                         |
 | Create variance report      | `upload_file`                                  | Write the summary doc                                                      |
-| Tag attorney                | `create_file_comment`                          | Notify for review/expiration                                               |
+| Record review or reminder  | `create_file_comment`                          | Use the shared legal guidance for attorney notification                   |
 | Grant attorney access       | `create_collaboration`                         | If they lack access                                                        |
 
 
 ## Workflow
 
-1. **Find**: `search_files_metadata` or `search_files_keyword`. **[CONFIRM: folder ID, date range/cadence]**
+1. **Find**: Scope the search to the confirmed folder. Inspect the metadata template schema, then query it or verify dates from content as described above. **[CONFIRM: folder ID, date range/cadence]**
 2. **Compare to template**: `ai_qa_multi_file` (contract + firm template) → extract clauses that differ, with citations. **[CONFIRM: template file ID]**
-3. **Extract metadata**: `ai_extract_structured_from_metadata_template`, or `ai_extract_structured_from_fields_enhanced` if no template.
+3. **Extract metadata**: `ai_extract_structured_from_metadata_template`, or `ai_extract_structured_from_fields` if no template.
 4. **Persist**: `set_file_metadata`, including the firm-confirmed `risk_rating`. **[CONFIRM: which fields]**
 5. **Report**: `upload_file` — factual differences + citations + firm-confirmed rating (observations for attorney review, not recommendations).
-6. **Route**: `create_file_comment` to tag the attorney; `create_collaboration` if they need access. **[CONFIRM: attorney, access]**
-7. **Monitor expirations**: `search_files_metadata` on the expiration window → `create_file_comment` reminders → `set_file_metadata` (`expiration_alert_sent: yes`).
+6. **Route**: Confirm the attorney and access if needed, then record the review on the approved file. Follow the shared legal guidance when notification is required.
+7. **Monitor expirations**: Identify confirmed upcoming expirations. When reminders are requested, check existing reminder metadata and comments for that contract and expiration date. After an ambiguous write, use `list_file_comments` to reconcile before retrying. Write the firm's reminder status only after verifying the corresponding comment; report any uncertain or partial result.
 
 ## Legal guardrails
 

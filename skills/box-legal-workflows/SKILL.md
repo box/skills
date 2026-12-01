@@ -31,7 +31,7 @@ Box AI informs; a human attorney decides. Do **NOT** use Box AI for:
 
 Box AI is appropriate for *informing* humans — completeness checks, risk-factor flagging, metadata extraction, contract comparison, and due-diligence Q&A — always with citations surfaced and a human making the final call.
 
-Use the active MCP tool schemas and [Box MCP tool documentation](https://docs.box.com/en/box-mcp/tools) for Box AI inputs and limits. Flag partial results if a tool reports truncation.
+Use the active MCP tool schemas and [Box MCP tool documentation](https://docs.box.com/en/box-mcp/tools) for Box AI inputs and limits. Start with standard extraction unless the user explicitly requests Enhanced Extract. Flag partial or unprocessed inputs when a tool reports truncation or incomplete coverage.
 
 ---
 
@@ -46,6 +46,8 @@ Reusable phrasings for the human-in-the-loop confirmations the legal skills requ
 "I'll grant [person] [role] access to [folder/file]. They can [permissions]. Proceed?"
 
 ### Routing
+A Box file comment is visible to collaborators. Confirm the file and comment text. A plain comment does not prove that the attorney received a notification. Use an available, approved assignment or mention action when notification is required, or report that notification remains unverified.
+
 "Based on [practice area/risk/type], I recommend routing to [attorney]. Correct, or assign to someone else?"
 
 ### Document Completeness
