@@ -28,7 +28,6 @@
     "Find all files in Box related to the project kickoff and copy them into a new folder called Project Kickoff."
   ],
   "skills": [
-    "./skills/box/SKILL.md",
     "./skills/box-cli/SKILL.md",
     "./skills/box-integration-best-practices/SKILL.md",
     "./skills/box-legal-workflows/SKILL.md",

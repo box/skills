@@ -8,7 +8,6 @@ The skills follow the [Agent Skills format](https://agentskills.io/) and can be 
 
 | Skill | When to use it |
 |---|---|
-| [`box`](skills/box/SKILL.md) | Start with general Box tasks, choose the appropriate tools, and troubleshoot authentication or access errors. |
 | [`box-cli`](skills/box-cli/SKILL.md) | Run Box CLI commands, automate shell workflows, and manage bulk operations and recovery. |
 | [`box-mcp`](skills/box-mcp/SKILL.md) | Connect an assistant to Box's hosted MCP server, discover available tools, and complete Box content operations. |
 | [`box-sdk-development`](skills/box-sdk-development/SKILL.md) | Build or debug application code using official Box SDKs, with guidance for Python and TypeScript/Node. |
@@ -20,7 +19,7 @@ The skills follow the [Agent Skills format](https://agentskills.io/) and can be 
 
 For application code, use `box-sdk-development`; for command-line work, use `box-cli`; for operations through a Box MCP connection, use `box-mcp`. Pair integration work with `box-integration-best-practices` when efficiency, bulk processing, or throttling matters.
 
-The intake, contract, and M&A skills require both `box` and `box-legal-workflows`. The shared legal skill supports those workflows. Firms supply the checklists, templates, and review criteria; attorneys make legal and risk determinations.
+The intake, contract, and M&A skills require both `box-mcp` and `box-legal-workflows`. The shared legal skill supports those workflows. Firms supply the checklists, templates, and review criteria; attorneys make legal and risk determinations.
 
 ## Installation
 
@@ -41,7 +40,7 @@ npx skills add box/skills --skill box-sdk-development
 For a legal workflow, also install its required foundation skills. For example:
 
 ```bash
-npx skills add box/skills --skill box
+npx skills add box/skills --skill box-mcp
 npx skills add box/skills --skill box-legal-workflows
 npx skills add box/skills --skill box-legal-workflows-contract
 ```
@@ -80,7 +79,7 @@ Requirements depend on the task:
 | Work with Box through MCP | An authorized Box MCP connection. Available tools depend on admin settings, scopes, permissions, and product entitlements. |
 | Run Box CLI operations | The [Box CLI](https://developer.box.com/guides/cli/) installed and authenticated for the intended Box user. |
 | Develop SDK application code | The appropriate official Box SDK and runtime. Live API calls also need configured Box authentication. |
-| Run legal workflows | The `box` and `box-legal-workflows` skills, Box access, and the firm's relevant checklist, template, or access criteria. Engagement letter generation also needs a registered Doc Gen template. |
+| Run legal workflows | The `box-mcp` and `box-legal-workflows` skills, Box access, and the firm's relevant checklist, template, or access criteria. Engagement letter generation also needs a registered Doc Gen template. |
 | Use direct REST as an approved fallback | A valid Box access token with the required access. |
 
 ## Usage
@@ -89,7 +88,6 @@ Your agent uses installed skills when their descriptions match the task. You can
 
 | Skill | Example prompt |
 |---|---|
-| `box` | “Help me diagnose a 403 error when accessing this Box folder.” |
 | `box-cli` | “Use the Box CLI to list the first 20 items in folder 0 as JSON.” |
 | `box-mcp` | “Use my Box MCP connection to find invoices in this folder.” |
 | `box-sdk-development` | “Use the official Python Box SDK to add file upload to this application, following its existing authentication setup.” |
@@ -112,7 +110,7 @@ box users:get me --json
 box folders:items 0 --json --max-items 5
 ```
 
-For MCP tasks, perform operations and verification through the same connection. For explicit CLI tasks, use the CLI. For tasks without a specified tool, the `box` skill guides tool selection; direct REST requires an approved fallback and separate authentication.
+For MCP tasks, perform operations and verification through the same connection. Use the CLI for command-line work and the SDK for application code. Direct REST for agent operations requires an approved fallback and separate authentication.
 
 <details>
 <summary>Optional: verify direct REST access</summary>
@@ -140,7 +138,7 @@ The `box-cli`, `box-mcp`, and `box-integration-best-practices` skills keep their
 
 Follow the [Agent Skills specification](https://agentskills.io/). Add or update a skill under `skills/`, with only the supporting resources its workflow requires. State any dependencies on other skills.
 
-When adding or renaming a skill, update this README's catalog and example prompts, and review prerequisites and platform notes for affected guidance.
+When adding, renaming, or removing a skill, update this README's catalog and example prompts, and review prerequisites and platform notes for affected guidance.
 
 ## License
 

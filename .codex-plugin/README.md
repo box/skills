@@ -27,8 +27,7 @@ immediately.
 
 ## Notes
 
-- Keep this file platform-specific. Core Box skill guidance remains in
-  `skills/box/`.
+- Browse the [available Box skills](../README.md#available-skills).
 - Box CLI auth remains separate (`box login`).
 - For direct REST fallback, use `BOX_ACCESS_TOKEN` as an environment variable in
   your active session.

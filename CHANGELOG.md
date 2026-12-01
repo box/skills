@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `box-cli` as an independently installable, single-file skill for verified Box CLI operations, automation, bulk recovery, and narrow REST fallback.
 - `box-mcp` as an independently installable, single-file skill for hosted Box MCP setup, tool discovery, verified operations, and permitted content analysis when Box AI is unavailable.
 
+### Removed
+
+- Retired the generic `box` skill. Install `box-mcp` for Box operations over MCP, `box-cli` for command-line work, `box-sdk-development` for application code, or `box-integration-best-practices` for integration reviews. The legal workflow skills now use `box-mcp`.
+
 ## [0.3.0] - 2026-06-30
 
 Restructured the plugin into a layered architecture with a foundation skill that routes to focused reference files and workflow skills. MCP capability content (previously planned as separate Layer 2 skills) was flattened into reference files within the foundation skill for better retrieval — no separate install step, no cross-skill prerequisite chaining, and lower total context usage since references load on demand.
