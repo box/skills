@@ -62,8 +62,8 @@ The Box CLI provides access to the full Box API. Use it for operations not
 covered by the MCP server, or when its compact output and full API coverage
 are a better fit for the task. Check whether the Box CLI is installed and
 authenticated (`box users:get me --json`), then use the appropriate command.
-See `references/box-cli.md` for auth setup, common commands, and guardrails.
+See the [Box CLI skill](../skills/box-cli/SKILL.md) for authentication, commands, and guardrails.
 
 If neither MCP tools nor the CLI can complete the task, use direct REST only
 after the user explicitly confirms the fallback and completes safe auth setup.
-See `skills/box/references/rest-calls.md`.
+Use the [Box API reference](https://developer.box.com/reference) for endpoint details. Keep the access token in the session environment and verify writes with a read under the same Box identity.

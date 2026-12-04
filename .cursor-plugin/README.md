@@ -4,7 +4,7 @@ Search, read, and manage your Box content directly from Cursor — plus tap into
 Box AI for Q&A, summarization, and metadata extraction without leaving your
 editor.
 
-The plugin provides the Box skill and safety rules. You configure the MCP
+The plugin provides Box skills and safety rules. You configure the MCP
 server connection through Cursor's MCP settings — no environment variables or
 terminal restarts required.
 
@@ -60,13 +60,13 @@ Install the Box plugin from the [Cursor Marketplace](https://cursor.com/marketpl
    ```
 2. Restart Cursor or run **Developer: Reload Window**.
 
-The skill and rules are configured automatically once the plugin is installed.
+The skills and rules are configured automatically once the plugin is installed.
 
 ## What's included
 
 | File | What it does |
 |---|---|
-| `skills/box/SKILL.md` | Teaches the agent Box best practices — API integration patterns, MCP tool usage, and workflow guidance |
+| [Box skills](../README.md#available-skills) | Guidance for Box MCP, CLI, SDK development, integration best practices, and legal workflows |
 | `rules/box.mdc` | Enforces safety guardrails — confirmation prompts for destructive actions, hub modifications, and content display preferences |
 
 ## Plugin metadata
