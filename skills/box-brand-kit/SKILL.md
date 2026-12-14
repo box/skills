@@ -12,7 +12,8 @@ Clean, direct and calm: lots of white space, Box Blue for what matters, Navy for
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--brand-primary` | `#0061D5` (Box Blue) | `#0061D5` | Buttons, key figures, lead chart series |
+| `--brand-primary` | `#0061D5` (Box Blue) | `#0061D5` | Buttons, lead chart series |
+| `--brand-figure` | `#0061D5` (Box Blue) | `#7FB1EC` | Key figures and stat-tile numbers (text) |
 | `--brand-dark` | `#003C84` (Navy) | `#0B1319` | Hero band, footers |
 | `--brand-surface` | `#FFFFFF` | `#151F26` | Page background |
 | `--brand-surface-alt` | `#F4F7FB` | `#1E2B35` | Tiles, table stripes, chips |
@@ -39,7 +40,7 @@ No approved logo asset for generated pages. Set the wordmark as lowercase text *
 - Font: `"Inter Display", Inter, "Segoe UI", -apple-system, system-ui, sans-serif`. Headlines bold, body regular; line height 1.2 for headings, 1.4–1.5 for body. Never letter-space text to make it fit.
 - Sentence case for every heading and button.
 - Radius 8px; 1px borders, not shadows; 16px side gutter at phone width; generous spacing between sections.
-- **Page anatomy:** hero band (Navy: wordmark, title, whose view and "as of"), then 2–4 stat tiles (big number in Box Blue, label in muted), then the main board or table, then the sources and the footer.
+- **Page anatomy:** hero band (Navy: wordmark, title, whose view and "as of"), then 2–4 stat tiles (big number in `--brand-figure`, label in muted), then the main board or table, then the sources and the footer.
 - Tables: muted 13px headers, 1px row rules, first column links to Box, status as chips.
 - Long body copy on white can use Gray 70 `#767676`; never Blue 80 or Navy 50 text on white.
 
