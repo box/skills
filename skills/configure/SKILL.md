@@ -2,7 +2,7 @@
 name: configure
 description: "Quickstart for Box in one response, written for non-technical users: shows what you can do in Box as a simple six-row table (Read, Write, Sharing, Box AI, Hubs, Doc Gen), a short look at your folders and hubs, one of your own files opened and summarised, and 12–16 ready-to-paste requests built from your real file and folder names, grouped by everyday goal, with one suggested first task. Use on \"configure\", \"set up Box\", \"get started with Box\", \"what can you do with Box\", \"show me my Box\", or the first time someone uses Box and seems unsure what to ask. Requires the Box MCP connector."
 ---
-<!-- tools: read: who_am_i, list_hubs, list_folder_content_by_folder_id, get_recent_items, get_file_content, list_docgen_templates -->
+<!-- tools: read: who_am_i, list_hubs, list_folder_content_by_folder_id, get_file_content, list_docgen_templates -->
 
 # Configure: Box quickstart
 
@@ -57,21 +57,20 @@ Call `who_am_i` with `{}` in the same parallel turn as step 2.
 **Turn A, with `who_am_i`:**
 1. `list_hubs` `{ "limit": 12 }`.
 2. `list_folder_content_by_folder_id` `{ "folder_id": "0", "limit": 100, "fields": ["name","type","modified_at","classification"] }`.
-3. `get_recent_items` `{ "limit": 25 }`.
-4. If Doc Gen is ✓: `list_docgen_templates` `{}` (skip if the tool is absent).
+3. If Doc Gen is ✓: `list_docgen_templates` `{}` (skip if the tool is absent).
 
 **Filter before choosing anything.** Leave out, from the first look, the prompts and the opened file:
 - names containing test, copy, repro, delete, old, temp, draft, sandbox, scratch, backup, archive (any case);
 - classified items, and anything that looks like HR, payroll, compensation, retirement or benefits statements, medical, legal or personal records;
 - `.zip`, `.html`, images and other files that aren't documents.
 
-**Turn B:** pick the 2–3 folders that matter most (the parents that show up most in recent items, then top-level folders modified most recently, after the filter). Call `list_folder_content_by_folder_id` on each, `{ "limit": 50, "fields": ["name","type","modified_at","size","extension"] }`. Use the real file names you find for the prompts in step 4.
+**Turn B:** pick the 2–3 folders that matter most (the top-level folders modified most recently, after the filter). Call `list_folder_content_by_folder_id` on each, `{ "limit": 50, "fields": ["name","type","modified_at","size","extension"] }`. Use the real file names you find for the prompts in step 4.
 
 If a read fails, carry on without it and say in one line what couldn't be read. A 403 on a folder means skip it, not that Box is empty.
 
 ## 3. Open one file to show how it works
 
-Pick one document from turn B: after the filter, a PDF, Word file, Box Note, Markdown or text file under 1 MB (`size` under 1,000,000), opened or changed recently, that reads like real work (an agreement, a report, a plan, financials, a policy). Call `get_file_content` on it. Use `get_file_content` even when Box AI is on.
+Pick one document from turn B: after the filter, a PDF, Word file, Box Note, Markdown or text file under 1 MB (`size` under 1,000,000), changed recently, that reads like real work (an agreement, a report, a plan, financials, a policy). Call `get_file_content` on it. Use `get_file_content` even when Box AI is on.
 
 Write 2–3 plain sentences about it: what the document is, and one or two specifics from the text (a date, an amount, a party, a deadline). Link the file. Use at most one short quote, under 15 words, only if the exact words matter. Never invent detail; if the text is empty or unreadable, try the next candidate once, then leave this section out.
 
