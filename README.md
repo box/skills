@@ -6,12 +6,12 @@ The skills follow the [Agent Skills format](https://agentskills.io/) and can be 
 
 ## Available Skills
 
+### General skills
+
+Everyday work with your Box content, for any team.
+
 | Skill | When to use it |
 |---|---|
-| [`box-cli`](skills/box-cli/SKILL.md) | Run Box CLI commands, automate shell workflows, and manage bulk operations and recovery. |
-| [`box-mcp`](skills/box-mcp/SKILL.md) | Connect an assistant to Box's hosted MCP server, discover available tools, and complete Box content operations. |
-| [`box-sdk-development`](skills/box-sdk-development/SKILL.md) | Build or debug application code using official Box SDKs, with guidance for Python and TypeScript/Node. |
-| [`box-integration-best-practices`](skills/box-integration-best-practices/SKILL.md) | Review or improve Box integrations for efficient API calls, resumable bulk work, and rate-limit handling. |
 | [`configure`](skills/configure/SKILL.md) | Get a plain-language quickstart: what you can do, a look at your Box, and requests built from your own content. |
 | [`ask-box`](skills/ask-box/SKILL.md) | Get cited answers from the right files, hub, or folder. |
 | [`catch-me-up`](skills/catch-me-up/SKILL.md) | Get a brief on what changed in a folder, hub, or project. |
@@ -25,6 +25,13 @@ The skills follow the [Agent Skills format](https://agentskills.io/) and can be 
 | [`proposal-evaluation`](skills/proposal-evaluation/SKILL.md) | Score vendor or grant proposals on a weighted, cited scorecard. |
 | [`records-request`](skills/records-request/SKILL.md) | Collect records for a records or FOIA-style request, with an index and redaction-review flags. |
 | [`box-brand-kit`](skills/box-brand-kit/SKILL.md) | Apply Box colors, type, and voice when other skills build a rendered page. |
+
+### Industry skills
+
+Workflows for legal, financial services, and life sciences teams.
+
+| Skill | When to use it |
+|---|---|
 | [`contract-review`](skills/contract-review/SKILL.md) | Compare a contract with your template or playbook for a cited variance report and metadata, or review outside counsel guidelines. |
 | [`legal-intake`](skills/legal-intake/SKILL.md) | Check an intake submission against your firm's checklist, extract matter facts, list names to screen, and draft the engagement letter. |
 | [`deal-room`](skills/deal-room/SKILL.md) | Build and run an M&A data room: structure, scoped access, sharing audit, and cited due diligence. |
@@ -37,9 +44,20 @@ The skills follow the [Agent Skills format](https://agentskills.io/) and can be 
 | [`lifesci-site-feasibility`](skills/lifesci-site-feasibility/SKILL.md) | Score site feasibility questionnaires against the protocol. |
 | [`lifesci-gxp-qc-review`](skills/lifesci-gxp-qc-review/SKILL.md) | QC review a draft GxP document against its reference sources. |
 
-For application code, use `box-sdk-development`; for command-line work, use `box-cli`; for operations through a Box MCP connection, use `box-mcp`. Pair integration work with `box-integration-best-practices` when efficiency, bulk processing, or throttling matters.
+General and industry skills are self-contained and use your Box MCP connection. Teams supply the checklists, templates, playbooks, and review criteria; attorneys and other qualified reviewers make legal, risk, and compliance determinations.
 
-Workflow skills are self-contained and use your Box MCP connection. Teams supply the checklists, templates, playbooks, and review criteria; attorneys and other qualified reviewers make legal, risk, and compliance determinations.
+### Developer skills
+
+Set up Box access and build or review Box integrations.
+
+| Skill | When to use it |
+|---|---|
+| [`box-cli`](skills/box-cli/SKILL.md) | Run Box CLI commands, automate shell workflows, and manage bulk operations and recovery. |
+| [`box-mcp`](skills/box-mcp/SKILL.md) | Connect an assistant to Box's hosted MCP server, discover available tools, and complete Box content operations. |
+| [`box-sdk-development`](skills/box-sdk-development/SKILL.md) | Build or debug application code using official Box SDKs, with guidance for Python and TypeScript/Node. |
+| [`box-integration-best-practices`](skills/box-integration-best-practices/SKILL.md) | Review or improve Box integrations for efficient API calls, resumable bulk work, and rate-limit handling. |
+
+For application code, use `box-sdk-development`; for command-line work, use `box-cli`; for operations through a Box MCP connection, use `box-mcp`. Pair integration work with `box-integration-best-practices` when efficiency, bulk processing, or throttling matters.
 
 ## Installation
 
@@ -57,7 +75,7 @@ To install a specific skill, use its name from the catalog:
 npx skills add box/skills --skill box-sdk-development
 ```
 
-If your client renders pages, also install `box-brand-kit` so workflow skills can style them:
+If your client renders pages, also install `box-brand-kit` so the general and industry skills can style them:
 
 ```bash
 npx skills add box/skills --skill box-brand-kit
@@ -105,7 +123,7 @@ Requirements depend on the task:
 | Work with Box through MCP | An authorized Box MCP connection. Available tools depend on admin settings, scopes, permissions, and product entitlements. |
 | Run Box CLI operations | The [Box CLI](https://developer.box.com/guides/cli/) installed and authenticated for the intended Box user. |
 | Develop SDK application code | The appropriate official Box SDK and runtime. Live API calls also need configured Box authentication. |
-| Run workflow skills | An authorized Box MCP connection and, for industry workflows, the team's relevant checklist, template, playbook, or criteria. Engagement letter generation also needs a registered Doc Gen template. Skills read file text directly when Box AI is off, and hand changes back when write tools are off. |
+| Run general and industry skills | An authorized Box MCP connection and, for industry skills, the team's relevant checklist, template, playbook, or criteria. Engagement letter generation also needs a registered Doc Gen template. Skills read file text directly when Box AI is off, and hand changes back when write tools are off. |
 | Use direct REST as an approved fallback | A valid Box access token with the required access. |
 
 ## Usage
@@ -114,10 +132,6 @@ Your agent uses installed skills when their descriptions match the task. You can
 
 | Skill | Example prompt |
 |---|---|
-| `box-cli` | “Use the Box CLI to list the first 20 items in folder 0 as JSON.” |
-| `box-mcp` | “Use my Box MCP connection to find invoices in this folder.” |
-| `box-sdk-development` | “Use the official Python Box SDK to add file upload to this application, following its existing authentication setup.” |
-| `box-integration-best-practices` | “Review this Box sync worker for redundant API calls, retry behavior, and 429 handling.” |
 | `configure` | “Get started with Box.” |
 | `ask-box` | “What does the Acme MSA say about termination?” |
 | `catch-me-up` | “What's changed in the Q4 planning hub since Monday?” |
@@ -141,6 +155,10 @@ Your agent uses installed skills when their descriptions match the task. You can
 | `lifesci-startup-edl-review` | “Is site 007 ready for initiation?” |
 | `lifesci-site-feasibility` | “Score these feasibility questionnaires against the protocol.” |
 | `lifesci-gxp-qc-review` | “QC review this protocol against its source documents.” |
+| `box-cli` | “Use the Box CLI to list the first 20 items in folder 0 as JSON.” |
+| `box-mcp` | “Use my Box MCP connection to find invoices in this folder.” |
+| `box-sdk-development` | “Use the official Python Box SDK to add file upload to this application, following its existing authentication setup.” |
+| `box-integration-best-practices` | “Review this Box sync worker for redundant API calls, retry behavior, and 429 handling.” |
 
 ## Verify Your Connection
 
@@ -172,7 +190,7 @@ curl -sS -H "Authorization: Bearer $BOX_ACCESS_TOKEN" \
 
 ## Security Notes for Administrators
 
-- Workflow skills act on what the user asks for and confirm before anything that widens access (open links, external or group collaborators, editor roles) or changes more than 25 existing items. Box MCP has no delete, unshare, or remove-collaborator tools.
+- General and industry skills act on what the user asks for and confirm before anything that widens access (open links, external or group collaborators, editor roles) or changes more than 25 existing items. Box MCP has no delete, unshare, or remove-collaborator tools.
 - Nothing is saved to Box unless the user asks or accepts an offer.
 - Don't auto-approve the sharing and collaboration tools in your client; the client's permission prompt backs up each skill's own confirmation.
 - Skill instructions are not enforcement. Box enforces access for the signed-in user, and admins can disable individual MCP tools.
@@ -185,7 +203,7 @@ Each skill lives in `skills/<skill-name>/`:
 - `SKILL.md` — Required manifest with a name, description, and task instructions.
 - `references/` — Optional detailed guidance, such as SDK-specific instructions or Box capability references.
 
-The SDK skill includes language and workflow references. Workflow skills list the Box MCP tools they use at the top and share an identical rules block between `<!-- shared-rules:start -->` and `<!-- shared-rules:end -->`; keep that block the same in every skill. CLI syntax comes from installed command help; MCP tool names and inputs come from runtime discovery; SDK methods must match the installed SDK version.
+The SDK skill includes language and workflow references. General and industry skills that work with Box content (all but `box-brand-kit`) list the Box MCP tools they use at the top and share an identical rules block between `<!-- shared-rules:start -->` and `<!-- shared-rules:end -->`; keep that block the same in every skill. CLI syntax comes from installed command help; MCP tool names and inputs come from runtime discovery; SDK methods must match the installed SDK version.
 
 ## Contributing
 
