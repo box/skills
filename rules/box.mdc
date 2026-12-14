@@ -18,10 +18,11 @@ the session.
 
 ## Ask before pasting document contents into chat
 
-The first time Box file content would be shown in the conversation, ask the
-user whether they prefer a link to the source in Box or the content pasted
-directly. Then ask if they want to keep that choice as the default for the
-rest of the session.
+Short quotes used as citations, a sentence or two with a link to the source,
+need no question. The first time longer passages or whole documents would be
+pasted into the conversation, ask the user whether they prefer a link to the
+source in Box or the content pasted directly. Then ask if they want to keep
+that choice as the default for the rest of the session.
 
 ## Prefer Box AI for in-platform processing
 
@@ -66,12 +67,13 @@ the user decide whether to proceed.
 
 ## Using the Box CLI
 
-The Box CLI provides access to the full Box API. Use it for operations not
-covered by the MCP server, or when its compact output and full API coverage
-are a better fit for the task. Check whether the Box CLI is installed and
-authenticated (`box users:get me --json`), then use the appropriate command.
-See the [Box CLI skill](../skills/box-cli/SKILL.md) for authentication, commands, and guardrails.
+The Box CLI provides access to the full Box API. Use it only when the user asks
+for the CLI or for command-line work. Never use the CLI or direct REST to get
+around an MCP tool that is missing or turned off; tell the user what is
+blocked instead. When the user asks for the CLI, check whether it is installed
+and authenticated (`box users:get me --json`), then use the appropriate
+command. See the [Box CLI skill](../skills/box-cli/SKILL.md) for authentication, commands, and guardrails.
 
-If neither MCP tools nor the CLI can complete the task, use direct REST only
-after the user explicitly confirms the fallback and completes safe auth setup.
+Use direct REST only when the user explicitly asks for it, confirms the
+fallback, and completes safe auth setup.
 Use the [Box API reference](https://developer.box.com/reference) for endpoint details. Keep the access token in the session environment and verify writes with a read under the same Box identity.

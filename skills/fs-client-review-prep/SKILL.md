@@ -2,7 +2,7 @@
 name: fs-client-review-prep
 description: "Prepares a wealth advisor for a client review from the client's Box folder (IPS, statements, trust amendments, risk questionnaires, meeting notes): a one-page cited briefing with what the client agreed to, estate changes, the portfolio against the signed limits, open items and discussion questions. No advice. For wealth advisors and associates. Use on \"prepare me for my review with Hargrove\", \"brief me on Okonkwo before our meeting\", \"what changed for Patel since we last met?\". Use completeness-check for KYC files and deadline-tracker for fund obligations. Requires the Box MCP connector."
 ---
-<!-- tools: read-core: search_folders_by_name, list_folder_content_by_folder_id, search_files_keyword, get_file_content; read: get_file_details; ai: ai_extract_structured_from_fields -->
+<!-- tools: read-core: search_folders_by_name, list_folder_content_by_folder_id, get_file_content; ai: ai_extract_structured_from_fields -->
 
 # Wealth client review prep
 
@@ -14,7 +14,7 @@ For wealth advisors: find the client's folder → read every document → compar
 - **Tools first.** Box tools come from the Box MCP connector; admins can switch tools off and a missing tool gives no error. Compare the tools header with your list before the first call:
   - No Box tools or a 401: ask the user to connect Box; stop. `read-core` missing, or no Box AI and no `get_file_content`: say so; stop before any write.
   - `read` missing: skip that step, say what's left out. `ai` missing: read with `get_file_content` (or `get_download_url` for scans and spreadsheets when a shell can reach `boxcloud.com`: download, never show the link, parse locally, delete), quote exactly, label output "Read from the file text (Box AI not used)". `write` missing: finish reading and hand the change back as not done; `write-core` missing: no writes.
-  - Never reach a missing tool another way (no substitute tool, CLI, REST or SDK). Tell the user once, at the end: what didn't happen, that this connection lacks those tools (usually an admin setting), what you gave instead.
+  - Never reach a missing tool another way (no substitute tool, CLI, REST or SDK; changing files in a local Box Drive folder is fine). Tell the user once, at the end: what didn't happen, that this connection lacks those tools (usually an admin setting), what you gave instead.
 - **Box AI first.** Box AI is the `ai_*` tools plus Box Agent (`ask_box_agent`). Box Agent takes files, folders or hubs as `items`, or none to search Box itself; it keeps no history, so each `query` restates the scope and the answer format. Use it for research across a whole folder or hub, for images and other items without text, or when search misses; use the `ai_*` tools for a known shortlist or per-file fields. On 403 or "not enabled" read files yourself. The `ai_*` tools read only the first 1 MB: flag findings that may sit past it.
 - **Be fast.** Search is flat (`AND`, `OR`, `NOT`, quotes; no parentheses): one query per synonym in parallel, merge by id. Parallel reads, request `fields`, `who_am_i` once.
 - **Confirm only when it matters.** A request authorises what it names. Confirm once for this skill's *Confirm before writing* cases and anything that widens access. MCP can't revoke links, remove collaborators or undo. Read back after writing; check before retrying a timeout; on partial failure report what landed (with links) and retry only the failures.

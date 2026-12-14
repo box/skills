@@ -22,6 +22,11 @@ Added workflow skills for everyday Box work and for legal, financial services, a
 - Box Agent (`ask_box_agent`) support. The shared rules, `box-mcp`, and the Box MCP guardrails explain when to use it: research across files, folders, or hubs, items without text, and finding content keyword search misses. `ask-box` and `deal-room` use it for whole-folder and hub questions, and `ask-box` also uses it as a search fallback.
 - `box-mcp` guidance for agents working in a local Box Drive folder: read and write files locally, and use MCP for search, metadata, sharing, and other server-side work.
 
+### Changed
+
+- Box MCP guardrails (`rules/box.mdc`) now match the workflow skills: short quotes used as citations no longer trigger the link-or-paste question, and the Box CLI and direct REST are used only when the user asks, never to get around a missing MCP tool.
+- Claude and Cursor plugin descriptions mention the workflow skills.
+
 ### Removed
 
 - Retired the generic `box` skill. Install `box-mcp` for Box operations over MCP, `box-cli` for command-line work, `box-sdk-development` for application code, or `box-integration-best-practices` for integration reviews. The legal workflow skills now use `box-mcp`.
