@@ -4,7 +4,7 @@ All notable changes to the Box Agent Skills (`box/skills`) are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0]
+## [2.0.0] - 2026-12-14
 
 Added general skills for everyday Box work and industry skills for legal, financial services, and life sciences teams, and consolidated the legal workflow skills.
 
