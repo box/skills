@@ -60,7 +60,7 @@ Completeness pass: `ai_qa_multi_file` `{ "file_ids": [<≤25>], "question": "For
 
 1. `list_docgen_templates` `{ "limit": 100 }`; match "engagement" (plus practice area or fee type). Several plausible: ask once. None: say so and give the facts.
 2. `get_docgen_template_by_id` → `file_id`; `get_file_content` and collect every `{{tag}}`. Map tags only to extracted facts or user-given values; list unfillable tags.
-3. **Destination:** the intake folder, unless it has collaborators outside the user's domain or a shared link (the client would see a draft): then ask for an internal folder.
+3. **Destination:** always ask which folder the draft goes in; never assume one. Suggest the intake folder only if it has no collaborators outside the user's domain and no shared link; otherwise name them, say the client would see the draft, and suggest an internal folder.
 4. `create_docgen_batch` `{ "file_id", "destination_folder_id", "output_type": "docx", "document_generation_data": [{ "generated_file_name": "DRAFT Engagement letter - <Client> - <YYYY-MM-DD>", "user_input": { <tag>: <value> } }] }` (`pdf` only if asked).
 5. Verify with `list_folder_content_by_folder_id`. Doc Gen is async: recheck once after a short wait, never resubmit (duplicates). Link the draft, list unfilled tags. It's a draft until the firm approves; don't share it externally.
 
@@ -70,7 +70,7 @@ Without `set_folder_metadata`: a one-row CSV (`folder_id, folder_name, <template
 
 ## Confirm before writing
 
-No card for the letter draft into a folder with internal collaborators only, or requested intake metadata. **Ask first** if the folder has external collaborators or a shared link (name them, ask where the draft goes). Never write a risk rating, acceptance or staffing the user hasn't given, and never put screening hits in metadata.
+No card for requested intake metadata. **Ask first** before the letter draft: confirm the destination folder (step 4.3) and the file name, template and unfilled tags in one card. Never write a risk rating, acceptance or staffing the user hasn't given, and never put screening hits in metadata.
 
 ## 6. Show it
 
