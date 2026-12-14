@@ -26,10 +26,18 @@ rest of the session.
 ## Prefer Box AI for in-platform processing
 
 When the task requires AI processing of a file — Q&A, summarization,
-extraction — prefer Box AI tools (`ai_qa_*`, `ai_extract_*`). Box AI
-respects enterprise file permissions, data governance policies, and audit
-controls. If the user explicitly requests local processing, explain this
-trade-off and proceed if they confirm.
+extraction — prefer Box AI tools (`ai_qa_*`, `ai_extract_*`, and Box Agent
+through `ask_box_agent`). Box AI respects enterprise file permissions, data
+governance policies, and audit controls. If the user explicitly requests local
+processing, explain this trade-off and proceed if they confirm.
+
+Box Agent (`ask_box_agent`) takes files, folders, or hubs as context, or
+searches Box itself when given none. Use it for questions that need research
+across many items, for hubs and images, or when search can't find the files;
+use the `ai_*` tools for known files. It keeps no conversation history, so
+every query must be self-contained. Call `ask_custom_agent` only when the user
+names a custom agent (find its ID with `list_custom_agents`); custom agents can
+consume AI Units from the organization's pool.
 
 ## Hub modifications require confirmation
 

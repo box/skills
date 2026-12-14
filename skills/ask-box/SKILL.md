@@ -1,19 +1,19 @@
 ---
 name: ask-box
-description: "Answers a question from your Box content with a direct, cited answer: finds the right files, hub or folder, asks Box AI across them, flags conflicting or outdated sources, and opens the key document in preview. Use whenever someone asks something their documents should know: \"what's our travel reimbursement limit in Europe?\", \"what does the Acme MSA say about termination?\", \"according to the benefits hub, when does open enrollment close?\", \"check Box for…\". Use catch-me-up for \"what changed\" briefs and folder-to-table to pull fields from many files. Requires the Box MCP connector."
+description: "Answers a question from your Box content with a direct, cited answer: finds the right files, hub or folder, asks Box AI across them (or Box Agent, which can research a whole folder or hub and search Box itself when keywords miss), flags conflicting or outdated sources, and opens the key document in preview. Use whenever someone asks something their documents should know: \"what's our travel reimbursement limit in Europe?\", \"what does the Acme MSA say about termination?\", \"according to the benefits hub, when does open enrollment close?\", \"check Box for…\". Use catch-me-up for \"what changed\" briefs and folder-to-table to pull fields from many files. Requires the Box MCP connector."
 ---
-<!-- tools: read-core: search_files_keyword; read: get_file_content, search_folders_by_name, list_hubs, get_hub_items, get_download_url, get_file_preview, get_preview_page; ai: ai_qa_single_file, ai_qa_multi_file, ai_qa_hub -->
+<!-- tools: read-core: search_files_keyword; read: get_file_content, search_folders_by_name, list_hubs, get_hub_items, get_download_url, get_file_preview, get_preview_page; ai: ai_qa_single_file, ai_qa_multi_file, ai_qa_hub, ask_box_agent -->
 
 # Ask Box
 
-Anyone with a question their documents can answer: work out the scope → find the few right files → ask Box AI → answer with citations → open the key source.
+Anyone with a question their documents can answer: work out the scope → find the few right files (or hand the whole folder or hub to Box Agent) → ask Box AI → answer with citations → open the key source.
 
 <!-- shared-rules:start -->
 - **Tools first.** Box tools come from the Box MCP connector; admins can switch tools off and a missing tool gives no error. Compare the tools header with your list before the first call:
   - No Box tools or a 401: ask the user to connect Box; stop. `read-core` missing, or no Box AI and no `get_file_content`: say so; stop before any write.
   - `read` missing: skip that step, say what's left out. `ai` missing: read with `get_file_content` (or `get_download_url` for scans and spreadsheets when a shell can reach `boxcloud.com`: download, never show the link, parse locally, delete), quote exactly, label output "Read from the file text (Box AI not used)". `write` missing: finish reading and hand the change back as not done; `write-core` missing: no writes.
   - Never reach a missing tool another way (no substitute tool, CLI, REST or SDK). Tell the user once, at the end: what didn't happen, that this connection lacks those tools (usually an admin setting), what you gave instead.
-- **Box AI first.** On 403 or "not enabled" read files yourself. It reads only the first 1 MB: flag findings that may sit past it.
+- **Box AI first.** Box AI is the `ai_*` tools plus Box Agent (`ask_box_agent`). Box Agent takes files, folders or hubs as `items`, or none to search Box itself; it keeps no history, so each `query` restates the scope and the answer format. Use it for research across a whole folder or hub, for images and other items without text, or when search misses; use the `ai_*` tools for a known shortlist or per-file fields. On 403 or "not enabled" read files yourself. The `ai_*` tools read only the first 1 MB: flag findings that may sit past it.
 - **Be fast.** Search is flat (`AND`, `OR`, `NOT`, quotes; no parentheses): one query per synonym in parallel, merge by id. Parallel reads, request `fields`, `who_am_i` once.
 - **Confirm only when it matters.** A request authorises what it names. Confirm once for this skill's *Confirm before writing* cases and anything that widens access. MCP can't revoke links, remove collaborators or undo. Read back after writing; check before retrying a timeout; on partial failure report what landed (with links) and retry only the failures.
 - **Cite everything** with `https://app.box.com/file/<id>` (`/folder/`, `/hubs/`) and a quote. Never invent names, numbers, dates or passages; say "not found".
@@ -36,7 +36,7 @@ Search first; ask to narrow only if two plausible, conflicting candidates remain
 
 Skip for hub scope with no folder. Two or three flat queries: an `AND` for required terms (`reimbursement AND Europe`) or an `OR` synonym list, one query per synonym when needed: `search_files_keyword` `{ "query", "limit": 20, "fields": ["modifiedAt","modifiedBy","pathCollection","extension","size"], "ancestor_folder_id": "<only for folder scope>" }`. Under 3 results: one broader pass (drop `AND` terms, keep the `OR`). `file_extensions` only when a type is named, `updated_at_range` only for a named period.
 
-**Shortlist ≤8**, de-duplicated by `id`, ranked by: **subject match** in name and path; **authority** (final, signed, executed, policy, SOP, highest "v<n>", current-year beat draft, copy, old, archive, superseded, "for review", scratch paths; say why if it decides the answer); **recency** as tiebreak; documents over images and archives. **Nothing found:** one wider pass (drop folder or date filters, more synonyms like `PTO OR vacation OR "paid time off"`), then the empty state.
+**Shortlist ≤8**, de-duplicated by `id`, ranked by: **subject match** in name and path; **authority** (final, signed, executed, policy, SOP, highest "v<n>", current-year beat draft, copy, old, archive, superseded, "for review", scratch paths; say why if it decides the answer); **recency** as tiebreak; documents over images and archives. **Nothing found:** one wider pass (drop folder or date filters, more synonyms like `PTO OR vacation OR "paid time off"`), then, if `ask_box_agent` is on, ask it with no `items` (it searches Box itself, beyond keyword matches), then the empty state.
 
 ## 3. Ask (usually one call)
 
@@ -44,9 +44,14 @@ Skip for hub scope with no folder. Two or three flat queries: an `AND` for requi
 |---|---|
 | One clearly right file of normal length | `get_file_content` and answer from the text (`ai_qa_single_file` if content must stay in Box or the file is very large) |
 | 2–8 files | `ai_qa_multi_file` `{ "file_ids", "question": "<question>. Answer directly, quote exact figures, dates and conditions, say which document each point comes from, and say plainly if they disagree or don't answer." }` |
-| Hub scope | `ai_qa_hub` `{ "hub_id", "question" }`; citations are hub pages, so for file-level sources `get_hub_items` `{ "hub_id", "limit": 50 }` (follow `next_marker` ≤5 pages), shortlist, then `ai_qa_multi_file` |
+| Hub scope | `ai_qa_hub` `{ "hub_id", "question" }`; citations are hub pages, so for file-level sources `get_hub_items` `{ "hub_id", "limit": 50 }` (follow `next_marker` ≤5 pages), shortlist, then `ai_qa_multi_file`. `ai_qa_hub` off: `ask_box_agent` with the hub as the item |
+| Folder scope where the answer could sit in any file, or search found nothing useful in it | `ask_box_agent` `{ "query", "items": [{ "id": "<folder_id>", "type": "folder" }] }` |
+| A question that needs research across many documents (compare, reconcile, trace a decision) | `ask_box_agent` with the files, folders or hub as `items` (any mix) |
+| An image, or a file with no text | `ask_box_agent` with the file as the item |
 
 Box AI returns the answer plus citations `[{content, id, name}]`: keep both, drop a closing "Would you like…?". `ai_qa_multi_file` takes ≤25 files and returns **≤5 citations**; for a source without a snippet, link it and attribute by name, never invent a quote. A portfolio answer needing quotes from every file uses `get_file_content` on the few that matter.
+
+**Box Agent** (`ask_box_agent`) keeps no history: put the whole question, the scope and the answer instruction from the multi-file row in `query` every time, follow-ups included. It's for research, not one-file lookups, and draws on the user's daily Box Agent quota. Keep the files it cites and link them by id; a figure or date without a cited passage gets its quote from `get_file_content` or is marked unconfirmed. When it searched on its own (no `items`), say "Box Agent searched your Box; it may not have seen every file."
 
 **Without Box AI:** `get_file_content` on the top 3 in parallel (up to 5 if needed); hubs: shortlist from `get_hub_items`, read the top 3; scans via `get_download_url` or reported unread. Sources carry your ≤20-word quote with section or page.
 
@@ -58,7 +63,7 @@ Box AI returns the answer plus citations `[{content, id, name}]`: keep both, dro
 - **Coverage honesty:** if search hit its limit or you asked the top 8: "Based on the 8 most relevant files; there may be others."
 - **Portfolio questions** ("notice period in *our* customer agreements?"): the answer is a pattern. Take 8 representative documents (executed first, recent, spread across counterparties), give the range and most common value, list outliers, say "8 of 49 checked", never "all", offer `folder-to-table`.
 - **Two meanings** ("termination notice": convenience or non-renewal): answer each briefly.
-- **Box AI's text is raw material:** rewrite to the format below, keep exact quotes and figures, drop repetition, and omit or mark unconfirmed any uncited point.
+- **Box AI's and Box Agent's text is raw material:** rewrite to the format below, keep exact quotes and figures, drop repetition, and omit or mark unconfirmed any uncited point.
 
 ## 5. Show it
 
@@ -75,7 +80,7 @@ Use the search result `url`, else `https://app.box.com/file/<id>`; number by fir
 
 ## Edge cases
 
-Nothing found after the wider pass: "I couldn't find anything in your Box about <topic>. I searched '<q1>' and '<q2>'. If it's in a folder or hub shared with you, tell me its name." Files found that don't answer: name them (linked) and what they cover. Two equally plausible scopes: ask once with one distinguishing detail each. An invisible id: say so; don't search for copies. Classified sources: note the label beside the source.
+Nothing found after the wider pass: "I couldn't find anything in your Box about <topic>. I searched '<q1>' and '<q2>'[ and asked Box Agent]. If it's in a folder or hub shared with you, tell me its name." Files found that don't answer: name them (linked) and what they cover. Two equally plausible scopes: ask once with one distinguishing detail each. An invisible id: say so; don't search for copies. Classified sources: note the label beside the source.
 
 ## Next step
 

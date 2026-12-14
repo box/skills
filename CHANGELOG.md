@@ -19,6 +19,8 @@ Added workflow skills for everyday Box work and for legal, financial services, a
 - Financial services skills: `fs-credit-memo`, `fs-client-review-prep`, `fs-underwriting-submission-review`, and `fs-claim-snapshot`.
 - Life sciences skills: `lifesci-cra-monitoring`, `lifesci-startup-edl-review`, `lifesci-site-feasibility`, and `lifesci-gxp-qc-review`.
 - Workflow skills share one set of rules: they check which Box tools are available, read file text when Box AI is off, hand changes back on read-only connections, confirm before widening access, and cite their sources.
+- Box Agent (`ask_box_agent`) support. The shared rules, `box-mcp`, and the Box MCP guardrails explain when to use it: research across files, folders, or hubs, items without text, and finding content keyword search misses. `ask-box` and `deal-room` use it for whole-folder and hub questions, and `ask-box` also uses it as a search fallback.
+- `box-mcp` guidance for agents working in a local Box Drive folder: read and write files locally, and use MCP for search, metadata, sharing, and other server-side work.
 
 ### Removed
 
