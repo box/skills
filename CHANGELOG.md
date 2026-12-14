@@ -4,7 +4,9 @@ All notable changes to the Box Agent Skills (`box/skills`) are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0]
+
+Added workflow skills for everyday Box work and for legal, financial services, and life sciences teams, and consolidated the legal workflow skills.
 
 ### Added
 
@@ -12,10 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `box-integration-best-practices` — guidance for efficient, reliable Box API integrations and repeatable agent workflows, including bulk operations and 429 handling.
 - `box-cli` as an independently installable, single-file skill for verified Box CLI operations, automation, bulk recovery, and narrow REST fallback.
 - `box-mcp` as an independently installable, single-file skill for hosted Box MCP setup, tool discovery, verified operations, and permitted content analysis when Box AI is unavailable.
+- Workflow skills for everyday Box work: `configure`, `ask-box`, `catch-me-up`, `compare-documents`, `folder-to-table`, `share-safely`, `tidy-folder`, `deadline-tracker`, `completeness-check`, `policy-gap-check`, `proposal-evaluation`, `records-request`, and `box-brand-kit` for rendered pages.
+- Legal skills: `contract-review`, `legal-intake`, and `deal-room`.
+- Financial services skills: `fs-credit-memo`, `fs-client-review-prep`, `fs-underwriting-submission-review`, and `fs-claim-snapshot`.
+- Life sciences skills: `lifesci-cra-monitoring`, `lifesci-startup-edl-review`, `lifesci-site-feasibility`, and `lifesci-gxp-qc-review`.
+- Workflow skills share one set of rules: they check which Box tools are available, read file text when Box AI is off, hand changes back on read-only connections, confirm before widening access, and cite their sources.
 
 ### Removed
 
 - Retired the generic `box` skill. Install `box-mcp` for Box operations over MCP, `box-cli` for command-line work, `box-sdk-development` for application code, or `box-integration-best-practices` for integration reviews. The legal workflow skills now use `box-mcp`.
+- Retired `box-legal-workflows`, `box-legal-workflows-intake`, `box-legal-workflows-contract`, and `box-legal-workflows-ma`. Use `legal-intake`, `contract-review` (with `deadline-tracker` for renewals), and `deal-room` instead.
 
 ## [0.3.0] - 2026-06-30
 

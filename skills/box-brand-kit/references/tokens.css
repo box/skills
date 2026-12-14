@@ -1,0 +1,72 @@
+/* Box brand tokens. Provenance in brand.md. Values marked ASSUMED in brand.md need design sign-off. */
+:root {
+  --brand-primary: #0061D5;      /* Box Blue */
+  --brand-on-primary: #FFFFFF;
+  --brand-surface: #FFFFFF;
+  --brand-surface-alt: #F4F7FB;  /* ASSUMED: tint of Blue */
+  --brand-dark: #003C84;         /* Box Navy */
+  --brand-on-dark: #FFFFFF;
+  --brand-accent: #F5B31B;       /* Proposed Box yellow — non-text only; brand review */
+  --brand-ink: #151F26;          /* Gray Dark */
+  --brand-muted: #4E4E4E;        /* Gray 80 (Gray 70 #767676 reserved for long body copy) */
+  --brand-link: #0061D5;
+  --brand-border: #DCE3EC;       /* ASSUMED */
+  --brand-success: #1D7A4F;      /* ASSUMED */
+  --brand-warning: #8A5A00;      /* ASSUMED */
+  --brand-danger: #B3261E;       /* ASSUMED */
+  --brand-info: #0061D5;
+  --brand-chart-1: var(--brand-primary);
+  --brand-chart-2: #7F9DC1;      /* Navy 50 */
+  --brand-chart-3: var(--brand-border);
+  --brand-chart-focus: var(--brand-accent);
+  --brand-chart-4: #6F4CBA;      /* proposed purple */
+  --brand-chart-5: #7FB1EC;      /* proposed light blue */
+  --brand-chart-6: #26A269;      /* proposed green */
+  --brand-radius: 8px;           /* ASSUMED */
+  --brand-font: "Inter Display", Inter, "Segoe UI", -apple-system, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand-primary: #0061D5;
+    --brand-on-primary: #FFFFFF;
+    --brand-surface: #151F26;
+    --brand-surface-alt: #1E2B35;
+    --brand-dark: #0B1319;
+    --brand-on-dark: #FFFFFF;
+    --brand-accent: #F5B31B;
+    --brand-ink: #F2F5F8;
+    --brand-muted: #A9B4BF;
+    --brand-link: #7FB1EC;
+    --brand-border: #2E3D49;
+    --brand-success: #5FD39B;
+    --brand-warning: #F0C060;
+    --brand-danger: #F08A7C;
+    --brand-info: #7FB1EC;
+  }
+}
+
+:root[data-theme="dark"] {
+  --brand-primary: #0061D5;
+  --brand-on-primary: #FFFFFF;
+  --brand-surface: #151F26;
+  --brand-surface-alt: #1E2B35;
+  --brand-dark: #0B1319;
+  --brand-on-dark: #FFFFFF;
+  --brand-accent: #F5B31B;
+  --brand-ink: #F2F5F8;
+  --brand-muted: #A9B4BF;
+  --brand-link: #7FB1EC;
+  --brand-border: #2E3D49;
+  --brand-success: #5FD39B;
+  --brand-warning: #F0C060;
+  --brand-danger: #F08A7C;
+  --brand-info: #7FB1EC;
+}
+
+body {
+  margin: 0;
+  background: var(--brand-surface);
+  color: var(--brand-ink);
+  font-family: var(--brand-font);
+}
