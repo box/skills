@@ -123,7 +123,7 @@ Requirements depend on the task:
 | Work with Box through MCP | An authorized Box MCP connection. Available tools depend on admin settings, scopes, permissions, and product entitlements. |
 | Run Box CLI operations | The [Box CLI](https://developer.box.com/guides/cli/) installed and authenticated for the intended Box user. |
 | Develop SDK application code | The appropriate official Box SDK and runtime. Live API calls also need configured Box authentication. |
-| Run general and industry skills | An authorized Box MCP connection and, for industry skills, the team's relevant checklist, template, playbook, or criteria. Engagement letter generation also needs a registered Doc Gen template. Skills read file text directly when Box AI is off, and hand changes back when write tools are off. |
+| Run general and industry skills | An authorized Box MCP connection and, for industry skills, the team's relevant checklist, template, playbook, or criteria. Engagement letter generation also needs a registered Doc Gen template. When Box AI is off, skills ask before reading file text directly; they hand changes back when write tools are off. |
 | Use direct REST as an approved fallback | A valid Box access token with the required access. |
 
 ## Usage
@@ -190,7 +190,7 @@ curl -sS -H "Authorization: Bearer $BOX_ACCESS_TOKEN" \
 
 ## Security Notes for Administrators
 
-- General and industry skills act on what the user asks for and confirm before anything that widens access (open links, external or group collaborators, editor roles) or changes more than 25 existing items. Box MCP has no delete, unshare, or remove-collaborator tools.
+- General and industry skills act on what the user asks for and confirm before anything that widens access (company or open links, external or group collaborators, editor roles, moving or copying files into more widely shared folders) or changes more than 25 existing items. Box MCP has no delete, unshare, or remove-collaborator tools.
 - Nothing is saved to Box unless the user asks or accepts an offer.
 - Don't auto-approve the sharing and collaboration tools in your client; the client's permission prompt backs up each skill's own confirmation.
 - Skill instructions are not enforcement. Box enforces access for the signed-in user, and admins can disable individual MCP tools.
