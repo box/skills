@@ -1,8 +1,8 @@
 {
   "name": "box",
   "displayName": "Box",
-  "description": "Box Plugin for Cursor — search, read, and manage content in Box, build Box Platform integrations, and leverage Box AI for Q&A, summarization, and extraction via the Box MCP server.",
-  "version": "1.0.0",
+  "description": "Box Plugin for Cursor — search, read, and organize Box content, get cited answers with Box AI and Box Agent, run workflows for legal, financial services, and life sciences teams, and build Box Platform integrations via the Box MCP server.",
+  "version": "2.0.0",
   "author": {
     "name": "Box"
   },

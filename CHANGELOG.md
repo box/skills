@@ -4,7 +4,9 @@ All notable changes to the Box Agent Skills (`box/skills`) are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-14
+
+Added general skills for everyday Box work and industry skills for legal, financial services, and life sciences teams, and consolidated the legal workflow skills.
 
 ### Added
 
@@ -12,10 +14,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `box-integration-best-practices` — guidance for efficient, reliable Box API integrations and repeatable agent workflows, including bulk operations and 429 handling.
 - `box-cli` as an independently installable, single-file skill for verified Box CLI operations, automation, bulk recovery, and narrow REST fallback.
 - `box-mcp` as an independently installable, single-file skill for hosted Box MCP setup, tool discovery, verified operations, and permitted content analysis when Box AI is unavailable.
+- General skills for everyday Box work: `configure`, `ask-box`, `catch-me-up`, `compare-documents`, `folder-to-table`, `share-safely`, `tidy-folder`, `deadline-tracker`, `completeness-check`, `policy-gap-check`, `proposal-evaluation`, `records-request`, and `box-brand-kit` for rendered pages.
+- Industry skills for legal teams: `contract-review`, `legal-intake`, and `deal-room`.
+- Industry skills for financial services: `fs-credit-memo`, `fs-client-review-prep`, `fs-underwriting-submission-review`, and `fs-claim-snapshot`.
+- Industry skills for life sciences: `lifesci-cra-monitoring`, `lifesci-startup-edl-review`, `lifesci-site-feasibility`, and `lifesci-gxp-qc-review`.
+- General and industry skills share one set of rules: they check which Box tools are available, ask before reading file text when Box AI is off or refuses, hand changes back on read-only connections, confirm before widening access (including moves and copies into more widely shared folders), and cite their sources.
+- Box Agent (`ask_box_agent`) support. The shared rules, `box-mcp`, and the Box MCP guardrails explain when to use it: research across files, folders, or hubs, items without text, and finding content keyword search misses. `ask-box` and `deal-room` use it for whole-folder and hub questions, and `ask-box` also uses it as a search fallback.
+- `box-mcp` guidance for agents working in a local Box Drive folder: read and write files locally, and use MCP for search, metadata, sharing, and other server-side work.
+
+### Changed
+
+- Box MCP guardrails (`rules/box.mdc`) now match the skills' shared rules: short quotes used as citations no longer trigger the link-or-paste question, and the Box CLI and direct REST are used only when the user asks, never to get around a missing MCP tool.
+- Claude and Cursor plugin descriptions mention the general and industry skills.
 
 ### Removed
 
 - Retired the generic `box` skill. Install `box-mcp` for Box operations over MCP, `box-cli` for command-line work, `box-sdk-development` for application code, or `box-integration-best-practices` for integration reviews. The legal workflow skills now use `box-mcp`.
+- Retired `box-legal-workflows`, `box-legal-workflows-intake`, `box-legal-workflows-contract`, and `box-legal-workflows-ma`. Use `legal-intake`, `contract-review` (with `deadline-tracker` for renewals), and `deal-room` instead.
 
 ## [0.3.0] - 2026-06-30
 

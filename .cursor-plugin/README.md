@@ -66,7 +66,7 @@ The skills and rules are configured automatically once the plugin is installed.
 
 | File | What it does |
 |---|---|
-| [Box skills](../README.md#available-skills) | Guidance for Box MCP, CLI, SDK development, integration best practices, and legal workflows |
+| [Box skills](../README.md#available-skills) | General skills for everyday Box work, industry skills for legal, financial services, and life sciences teams, and developer skills for Box MCP, CLI, SDK, and integration work |
 | `rules/box.mdc` | Enforces safety guardrails — confirmation prompts for destructive actions, hub modifications, and content display preferences |
 
 ## Plugin metadata

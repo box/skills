@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "box",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Box plugin for working with Box content, building Box Platform integrations, and using Box AI.",
   "author": {
     "name": "Box",

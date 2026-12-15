@@ -1,7 +1,7 @@
 {
   "name": "box",
   "displayName": "Box",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Search and organize Box content, summarize documents, extract metadata with Box AI, and run legal and integration workflows.",
   "author": {
     "name": "Box",
@@ -28,14 +28,34 @@
     "Find all files in Box related to the project kickoff and copy them into a new folder called Project Kickoff."
   ],
   "skills": [
+    "./skills/ask-box/SKILL.md",
+    "./skills/box-brand-kit/SKILL.md",
     "./skills/box-cli/SKILL.md",
     "./skills/box-integration-best-practices/SKILL.md",
-    "./skills/box-legal-workflows/SKILL.md",
-    "./skills/box-legal-workflows-contract/SKILL.md",
-    "./skills/box-legal-workflows-intake/SKILL.md",
-    "./skills/box-legal-workflows-ma/SKILL.md",
     "./skills/box-mcp/SKILL.md",
-    "./skills/box-sdk-development/SKILL.md"
+    "./skills/box-sdk-development/SKILL.md",
+    "./skills/catch-me-up/SKILL.md",
+    "./skills/compare-documents/SKILL.md",
+    "./skills/completeness-check/SKILL.md",
+    "./skills/configure/SKILL.md",
+    "./skills/contract-review/SKILL.md",
+    "./skills/deadline-tracker/SKILL.md",
+    "./skills/deal-room/SKILL.md",
+    "./skills/folder-to-table/SKILL.md",
+    "./skills/fs-claim-snapshot/SKILL.md",
+    "./skills/fs-client-review-prep/SKILL.md",
+    "./skills/fs-credit-memo/SKILL.md",
+    "./skills/fs-underwriting-submission-review/SKILL.md",
+    "./skills/legal-intake/SKILL.md",
+    "./skills/lifesci-cra-monitoring/SKILL.md",
+    "./skills/lifesci-gxp-qc-review/SKILL.md",
+    "./skills/lifesci-site-feasibility/SKILL.md",
+    "./skills/lifesci-startup-edl-review/SKILL.md",
+    "./skills/policy-gap-check/SKILL.md",
+    "./skills/proposal-evaluation/SKILL.md",
+    "./skills/records-request/SKILL.md",
+    "./skills/share-safely/SKILL.md",
+    "./skills/tidy-folder/SKILL.md"
   ],
   "mcpServers": "./mcp.json"
 }
