@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Antigravity plugin manifest at `.antigravity-plugin/plugin.json`, with the Box MCP server in `mcp_config.json` and the Box MCP guardrails in `rules/box.mdc`. Skills stay in the shared root `skills/` directory.
 
+### Changed
+
+- `fs-claim-snapshot` and `fs-underwriting-submission-review` move their output template, document-type list and document checklist into `references/` files, and the underwriting skill moves its saving steps there too. The rules, checks and edge cases are unchanged, and both skill bodies now fit Antigravity's 24,000-byte limit.
+
 ## [2.0.0] - 2026-12-14
 
 Added general skills for everyday Box work and industry skills for legal, financial services, and life sciences teams, and consolidated the legal workflow skills.
