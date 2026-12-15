@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Antigravity plugin manifest at `.antigravity-plugin/plugin.json`, with the Box MCP server in `mcp_config.json` and the Box MCP guardrails in `rules/box.mdc`. Skills stay in the shared root `skills/` directory.
-- `assets/logo-antigravity.svg`, the Box logo with a 10% transparent margin for Antigravity's Marketplace. The other plugins keep using `assets/logo.svg`.
+- `assets/logo-padded.svg`, the Box logo with a 10% transparent margin for Antigravity's Marketplace. The other plugins keep using `assets/logo.svg`.
 
 ### Changed
 
