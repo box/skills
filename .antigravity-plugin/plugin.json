@@ -4,7 +4,7 @@
   "displayName": "Box",
   "version": "2.0.0",
   "description": "Search, read, and organize Box content, get cited answers with Box AI, and run legal, financial services, and life sciences workflows.",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo-antigravity.svg",
   "suggestedPrompts": [
     "Find the latest vendor agreement in my Box files.",
     "Compare the contracts in my Box folder and summarize their differences.",
