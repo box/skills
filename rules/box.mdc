@@ -1,6 +1,7 @@
 ---
 description: Non-negotiable safety and scope constraints for Box MCP tool usage
 alwaysApply: true
+trigger: always_on
 ---
 
 # Box MCP guardrails

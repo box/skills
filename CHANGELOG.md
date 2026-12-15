@@ -4,6 +4,12 @@ All notable changes to the Box Agent Skills (`box/skills`) are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Antigravity plugin manifest at `.antigravity-plugin/plugin.json`, with the Box MCP server in `mcp_config.json` and the Box MCP guardrails in `rules/box.mdc`. Skills stay in the shared root `skills/` directory.
+
 ## [2.0.0] - 2026-12-14
 
 Added general skills for everyday Box work and industry skills for legal, financial services, and life sciences teams, and consolidated the legal workflow skills.
