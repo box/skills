@@ -105,7 +105,7 @@ This repository also includes plugin configuration for supported platforms. Use 
 
 For Box connection instructions for other clients, including Claude Cowork, see the supported-platform guides above.
 
-The root `plugin.json` and `mcp.json` follow the [Agent Plugins specification](https://agent-plugins.org/specification). The MCP configuration declares `https://mcp.box.com`; your client manages authentication. Store credentials in your client's settings, outside this repository.
+The root `plugin.json` and `mcp.json` follow the [Agent Plugins specification](https://agent-plugins.org/specification), and `.mcp.json` declares the same `https://mcp.box.com` endpoint for Claude plugins. Your client manages authentication; store credentials in your client's settings, outside this repository.
 
 ### Kiro Power
 
@@ -173,20 +173,7 @@ box users:get me --json
 box folders:items 0 --json --max-items 5
 ```
 
-For MCP tasks, perform operations and verification through the same connection. Use the CLI for command-line work and the SDK for application code. Direct REST for agent operations requires an approved fallback and separate authentication.
-
-<details>
-<summary>Optional: verify direct REST access</summary>
-
-Set `BOX_ACCESS_TOKEN` securely in your local session, then run:
-
-```bash
-curl -sS -H "Authorization: Bearer $BOX_ACCESS_TOKEN" \
-  -H "Accept: application/json" \
-  "https://api.box.com/2.0/users/me"
-```
-
-</details>
+For MCP tasks, perform operations and verification through the same connection. Use the CLI for command-line work and the SDK for application code. Direct REST for agent operations requires an approved fallback authenticated through your client or Box CLI (`box request`).
 
 ## Security Notes for Administrators
 
