@@ -76,4 +76,4 @@ command. See the [Box CLI skill](../skills/box-cli/SKILL.md) for authentication,
 
 Use direct REST only when the user explicitly asks for it, confirms the
 fallback, and completes safe auth setup.
-Use the [Box API reference](https://developer.box.com/reference) for endpoint details. Keep the access token in the session environment and verify writes with a read under the same Box identity.
+Use the [Box API reference](https://developer.box.com/reference) for endpoint details. Never embed credentials in prompts, files, or logs, and verify writes with a read under the same Box identity.

@@ -29,5 +29,5 @@ immediately.
 
 - Browse the [available Box skills](../README.md#available-skills).
 - Box CLI auth remains separate (`box login`).
-- For direct REST fallback, use `BOX_ACCESS_TOKEN` as an environment variable in
-  your active session.
+- For direct REST fallback, follow your client's approved authentication setup
+  and never commit or paste credentials into prompts or files.

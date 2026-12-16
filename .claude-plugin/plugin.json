@@ -1,7 +1,7 @@
 {
   "name": "box",
   "description": "Box Plugin for Claude: get cited answers from Box content with Box AI, run workflows for legal, financial services, and life sciences teams, and build Box Platform integrations with the Box SDKs, CLI, and MCP server.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": {
     "name": "Box"
   },
