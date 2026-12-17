@@ -66,7 +66,7 @@ Appetite guide:
 - Call get_folder_details on the submission folder for its full path, unless Step 1 already did.
 - Call list_folder_content_by_folder_id on the submission folder and on each subfolder, down to three levels. Page until every item is listed.
 - Skip files whose names start with Submission_Review_.
-- Sort files into the document types below by file name, then correct the type once you have read the file. A single submission package PDF often holds the ACORD forms, loss runs and schedule of values together. Each part then satisfies its own checklist row. Cite the section or page.
+- Sort files into the document types in `references/document-types.md` by file name, then correct the type once you have read the file. A single submission package PDF often holds the ACORD forms, loss runs and schedule of values together. Each part then satisfies its own checklist row. Cite the section or page.
 - Read each document with get_file_content, in this order: broker email or cover letter, ACORD 125, the other ACORD sections, supplemental applications, loss runs, schedule of values, vehicle and driver schedules, payroll and experience mod worksheet, financial statements, inspection reports, expiring policy declarations, last year's submission, then everything else. Read the appetite guide too.
 - Broker emails saved as .eml or .msg, and any other file that fails or returns no text: call ai_qa_single_file asking for the document type, every date, name and amount, and a three-sentence summary. Cite the answer as (file name, Box AI). If that fails, list the file under Not read.
 - Photos (for example inspection photos): list them by name in the checklist as Present, and under Not read. Don't describe them.
@@ -76,24 +76,7 @@ Appetite guide:
 - More than 40 documents with text: read them in the order above until you have read 40. List the rest by name under Not read and offer to cover them next.
 - Two files that are copies of the same document count once. Note the duplicate in the checklist.
 
-Document types to expect, and what to take from each:
-
-- Broker email or cover letter: broker and agency, date sent, lines and limits requested, proposed effective date, target premium if stated, quote deadline, what the broker says is attached.
-- ACORD 125, Commercial Insurance Application: named insured, FEIN, mailing address, business description, years in business, locations, prior carriers and premiums, loss history the applicant declares, signatures and dates.
-- ACORD 126, General Liability Section: class codes, exposure basis (revenue, payroll or area), hazards.
-- ACORD 127, Business Auto Section, and ACORD 129, Vehicle Schedule: vehicles, drivers, radius, garaging addresses.
-- ACORD 130, Workers Compensation Application: payroll and employee counts by class code and state, experience mod.
-- ACORD 131, Umbrella/Excess Section: underlying policies and limits.
-- ACORD 140, Property Section: per-location construction, occupancy, protection and values.
-- Supplemental applications: the questions and answers as written.
-- Loss runs: carrier, policy number, policy period, valuation date, each claim's date of loss, description, paid, reserve, incurred and status.
-- No-loss letter: who signed it, date, years covered.
-- Schedule of values (SOV): per location, address, building, contents and business income values, construction, year built, roof year, sprinklers, square footage, occupancy.
-- Financial statements: period covered, revenue, net income.
-- Payroll report and experience mod worksheet: payroll by class code and state, mod value, effective date of the mod.
-- Inspection or engineering report: date, inspector, what was observed, recommendations.
-- Expiring policy declarations: carrier, policy period, limits, premium.
-- Last year's submission (renewals): the same values as above, for comparison.
+Document types: `references/document-types.md`.
 
 ## Step 3. Document checklist
 
@@ -115,26 +98,8 @@ Statuses:
 
 When the requirement depends on guidelines and no guide is in use, mark the item Missing from this folder and write "Needed if your guidelines require it" in Notes.
 
-| Line | Document | Required when |
-|---|---|---|
-| All | Commercial application (ACORD 125 or equivalent), signed and dated | Always |
-| All | Broker email or cover letter with lines, limits and proposed effective date | Always |
-| All | Loss runs for each requested line, covering the last five policy years and valued within 90 days of the proposed effective date | The applicant had prior coverage |
-| All | Signed no-loss letter | A year in the lookback has no prior coverage or no loss run |
-| All | Expiring policy declarations | Renewal, or the applicant has prior coverage |
-| Property | Property section (ACORD 140 or equivalent) | Property is requested |
-| Property | Schedule of values | Property is requested |
-| Property | Inspection or engineering report | Your guidelines require one |
-| General liability | General liability section (ACORD 126 or equivalent) | GL is requested |
-| Commercial auto | Business auto section (ACORD 127 or equivalent) | Auto is requested |
-| Commercial auto | Vehicle schedule (ACORD 129 or a list) | Auto is requested |
-| Commercial auto | Driver list | Auto is requested |
-| Workers' comp | Workers' comp application (ACORD 130 or equivalent) with payroll by class code and state | Workers' comp is requested |
-| Workers' comp | Experience mod worksheet | The application shows an experience mod |
-| Umbrella or excess | Umbrella section (ACORD 131 or equivalent) | Umbrella or excess is requested |
-| Umbrella or excess | Schedule of underlying policies or their declarations | Umbrella or excess is requested |
-| Any | Supplemental application | The broker email or your guidelines name one |
-| Any | Financial statements | Your guidelines require them |
+Required documents by line: `references/document-checklist.md`.
+
 
 ## Step 4. Consistency checks
 
@@ -216,67 +181,8 @@ Writing:
 
 ## The submission review
 
-Use this structure, these section names and these columns exactly. Don't rename, merge or add sections. Output it as normal markdown, not inside a code block. Text in square brackets is an instruction: replace it, never print it.
+The review follows the template in `references/review-template.md`. Read that file before writing it. Keep its section names and columns exactly; don't rename, merge or add sections.
 
-~~~markdown
-## Submission review: [named insured]
-
-Prepared [today's date] from [n] documents [in [Box folder path] | attached in chat]. Read [n] as text, [n] with Box AI, [n] not read. [New business, Renewal, or for a mix: "Renewal ([lines]); new business ([lines])".] [If documents were matched in a shared folder: "Documents were matched by applicant name in a shared folder; [n] other files were left out." Don't name other applicants or files.] [Appetite guide: [file name] at [Box path], or "Appetite guide: none in use." Don't count the guide in the document total. If it covers only some lines, name them.] [If guidelines added rows to the checklist: "Checklist: default list plus [name]."]
-Draft for underwriter review. Not an underwriting, pricing or coverage decision.
-
-### 1. Summary
-[Three to five sentences, 120 words at most not counting citations: who the applicant is, what they're asking for, the main exposures and the loss history in numbers. Name only the two or three largest gaps or differences; the sections below hold the rest. Where documents conflict on a figure, give both values or leave it out. If the proposed effective date has passed, give the number of days since. End each sentence with its citation.]
-
-### 2. Applicant and request
-| Field | Value | Source |
-|---|---|---|
-| Named insured | | |
-| FEIN | | |
-| Mailing address | | |
-| Business description | | |
-| Years in business | | |
-| Number of locations | | |
-| Lines and limits requested | | |
-| Proposed effective date | | |
-| Broker and agency | | |
-| Prior or expiring carrier | | |
-| Expiring premium | | |
-| Target premium, if the broker states one | | |
-| Quote needed by | | |
-
-### 3. Exposures
-| Line | Exposure | Value | Source |
-|---|---|---|---|
-[Only the lines requested. Property: number of locations, TIV split by building, contents and business income, and the five largest locations with construction, year built, roof year, sprinklers and square footage. General liability: revenue, payroll, class codes. Commercial auto: vehicles, drivers, radius, garaging states. Workers' comp: payroll and employees by class code and state, experience mod. Umbrella: underlying limits.]
-
-### 4. Loss history
-| Policy year | Line | Carrier | Claims | Paid | Outstanding | Total incurred | Valued as of | Source |
-|---|---|---|---|---|---|---|---|---|
-[Then short lines for totals with the addition, open claims, largest losses, gaps, currency of each loss run, and loss ratios only where Step 5 allows. If there are no loss runs, write "No loss runs in folder."]
-
-### 5. Document checklist
-| Document | Status | Notes | Source |
-|---|---|---|---|
-[One row per required document from Step 3, then one row per other document present.]
-
-### 6. Consistency checks
-| Check | Result | Details |
-|---|---|---|
-[All 13 checks, in order. Leave Details blank for Agrees, except a check where only part could run.]
-
-### 7. Appetite guide comparison
-| Guide criterion | Guide says | Submission | Result | Sources |
-|---|---|---|---|---|
-[When no guide is in use, replace the table with the single line from Step 1.]
-
-### 8. Follow-up questions
-[No more than six, numbered. Each asks for one thing and ends with its source file names in parentheses; cite the guide too when a question relies on one of its rules. Order: missing documents, stale documents, differences between documents, other clarifications (for example FEIN or effective date), then information the appetite guide needs. If the proposed effective date has passed, the first clarification asks for the current effective date and any coverage in force since then. If more than six are needed, keep the first six in this order and add one line: "Also needed: [short list, 30 words at most]".]
-
-### 9. Draft note to the broker
-[A short email the underwriter can edit and send: a greeting, then every broker-facing item from section 8, including any "Also needed" line, as a numbered list in the same order and wording but without the file names in parentheses, a reply-by date only if the user gives one, and "Thank you," on its own line at the end. No file names, no eligibility or referral criteria, and no appetite, pricing, outcome or decision language.]
-
-**Not read:** [file names. Leave this line out if every file was read.]
-~~~
 
 ## Step 8. Check before replying
 
@@ -284,7 +190,7 @@ Reread the Summary and every check marked Differs or Does not reconcile. Check e
 
 ## Step 9. Saving (only if asked)
 
-Show the review in chat. Don't save to Box unless the user asks. If documents were matched in a shared folder or attached in chat, first ask which Box folder to save to and show its full path. Then say "This step saves a new file to Box" and wait for a clear yes. Then call upload_file to save the review as Submission_Review_[named insured, with spaces replaced by underscores]_[YYYY-MM-DD].md in the submission folder, or the folder the user chose, and reply with the file name. If that name is taken, add -2, -3 and so on. Never overwrite a file. If upload_file isn't available or an admin policy blocks it, say so and leave the review in chat.
+Show the review in chat. Don't save to Box unless the user asks. When the user asks to save, read `references/saving.md` and follow it.
 
 ## Edge cases
 

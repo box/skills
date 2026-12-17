@@ -4,6 +4,17 @@ All notable changes to the Box Agent Skills (`box/skills`) are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Antigravity plugin manifest at `.antigravity-plugin/plugin.json`, with the Box MCP server in `mcp_config.json` and the Box MCP guardrails in `rules/box.md` (Antigravity) and `rules/box.mdc` (Cursor). Skills stay in the shared root `skills/` directory.
+- `assets/logo-padded.svg`, the Box logo with a 10% transparent margin for Antigravity's Marketplace. The other plugins keep using `assets/logo.svg`.
+
+### Changed
+
+- `fs-claim-snapshot` and `fs-underwriting-submission-review` move their output template, document-type list and document checklist into `references/` files, and the underwriting skill moves its saving steps there too. The rules, checks and edge cases are unchanged, and both skill bodies now fit Antigravity's 24,000-byte limit.
+
 ## [2.0.0] - 2026-12-14
 
 Added general skills for everyday Box work and industry skills for legal, financial services, and life sciences teams, and consolidated the legal workflow skills.

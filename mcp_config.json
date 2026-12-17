@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "box": {
+      "url": "https://mcp.box.com",
+      "oauth": {
+        "clientId": "et3yfa2lsoxy8akfbcuq8ihp2r6u4tan"
+      }
+    }
+  }
+}
