@@ -1,6 +1,6 @@
 ---
 name: configure
-description: "Quickstart for Box in one response, written for non-technical users: shows what you can do in Box as a simple six-row table (Read, Write, Sharing, Box AI, Hubs, Doc Gen), a short look at your folders and hubs, one of your own files opened and summarised, and 12–16 ready-to-paste requests built from your real file and folder names, grouped by everyday goal, with one suggested first task. Use on \"configure\", \"set up Box\", \"get started with Box\", \"what can you do with Box\", \"show me my Box\", or the first time someone uses Box and seems unsure what to ask. Requires the Box MCP connector."
+description: "Quickstart for Box in one response, written for non-technical users: shows what you can do in Box as a simple six-row table (Read, Write, Sharing, Box AI, Hubs, Doc Gen), a short look at your folders and hubs, one of your own files opened and summarised, and 12–16 ready-to-paste requests built from your real file and folder names, grouped by everyday goal, with one suggested first task. Use on \"configure\", \"set up Box\", \"get started with Box\", \"what can you do with Box\", \"show me my Box\", or the first time someone uses Box and seems unsure what to ask. Don't use for connecting a client, signing in, or troubleshooting missing tools; use box-mcp. Requires the Box MCP connector."
 ---
 <!-- tools: read: who_am_i, list_hubs, list_folder_content_by_folder_id, get_file_details, get_file_content, list_docgen_templates -->
 
