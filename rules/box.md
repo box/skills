@@ -1,6 +1,6 @@
 ---
-description: Non-negotiable safety and scope constraints for Box MCP tool usage
-trigger: always_on
+description: Load before using Box MCP tools to read, analyze, transfer, share, or modify Box content. Covers Box AI, confirmations, external sharing, and CLI or REST fallback.
+trigger: model_decision
 ---
 
 # Box MCP guardrails

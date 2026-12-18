@@ -1,6 +1,6 @@
 ---
 name: box-mcp
-description: Connect clients to Box's hosted MCP server and operate Box through its tools. Use for Box MCP setup, authentication, missing tools, Box tasks using an MCP connection, or agents working in a local Box Drive folder.
+description: Connect clients to Box's hosted MCP server and operate Box through its tools. Use for Box MCP setup, authentication, missing tools, Box tasks using an MCP connection, or agents working in a local Box Drive folder. Don't use for a first-use tour or starter prompts when Box is already connected; use configure.
 ---
 
 # Box MCP
