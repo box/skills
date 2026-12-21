@@ -1,6 +1,6 @@
 ---
 name: compare-documents
-description: Side-by-side comparison of two or more Box documents (two drafts of a contract, competing proposals, last year's and this year's policy) as a topic-aligned difference table ranked by what matters most, every cell cited, plus what appears in only one document. Use on "what changed between v2 and v3 of the MSA?", "compare these three proposals", "diff the 2025 and 2026 travel policy". Use contract-review to check a contract against your playbook and ask-box for one question across files. Requires the Box MCP connector.
+description: Side-by-side comparison of two or more Box documents (two drafts of a contract, competing proposals, last year's and this year's policy) as a topic-aligned difference table ranked by what matters most, every cell cited, plus what appears in only one document. Use on "what changed between v2 and v3 of the MSA?", "compare these three proposals", "diff the 2025 and 2026 travel policy". Don't use for scoring or ranking proposals against a rubric; use proposal-evaluation. Use contract-review to check a contract against your playbook and ask-box for one question across files. Requires the Box MCP connector.
 ---
 <!-- tools: read-core: search_files_keyword; read: get_file_content, list_file_versions, list_folder_content_by_folder_id, get_file_details, get_download_url; ai: ai_qa_multi_file -->
 

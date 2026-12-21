@@ -97,10 +97,10 @@ This repository also includes plugin configuration for supported platforms. Use 
 
 | Platform | Repository notes |
 |---|---|
-| Codex | [Codex notes](.codex-plugin/README.md) |
-| Cursor | [Cursor installation and setup](.cursor-plugin/README.md) |
-| Claude Code | [Claude Code plugin metadata](.claude-plugin/README.md) |
-| Gemini | [Gemini plugin metadata](.gemini-plugin/README.md) |
+| Codex | [Codex notes](https://github.com/box/skills/blob/main/.codex-plugin/README.md) |
+| Cursor | [Cursor installation and setup](https://github.com/box/skills/blob/main/.cursor-plugin/README.md) |
+| Claude Code | [Claude Code plugin metadata](https://github.com/box/skills/blob/main/.claude-plugin/README.md) |
+| Gemini | [Gemini plugin metadata](https://github.com/box/skills/blob/main/.gemini-plugin/README.md) |
 | Antigravity | [Antigravity plugin](#antigravity) |
 | Kiro | [Install as a Kiro Power](#kiro-power) |
 
@@ -110,7 +110,7 @@ The root `plugin.json` and `mcp.json` follow the [Agent Plugins specification](h
 
 ### Antigravity
 
-The Antigravity plugin manifest is `.antigravity-plugin/plugin.json`. Antigravity finds the shared `skills/` directory, `mcp_config.json`, and the files in `rules/` by where they sit at the plugin root. The always-on Box MCP guardrails are in `rules/box.md` for Antigravity and `rules/box.mdc` for Cursor; keep them identical. The repository holds no secrets. The Box MCP client ID is a public PKCE client ID, and Antigravity manages sign-in when the plugin connects to Box.
+The Antigravity plugin manifest is `.antigravity-plugin/plugin.json`. Antigravity finds the shared `skills/` directory, `mcp_config.json`, and the files in `rules/` by where they sit at the plugin root. Antigravity always loads the short confirmation and scope rules in `rules/box.md`. The [Box MCP](skills/box-mcp/SKILL.md) and [Box CLI](skills/box-cli/SKILL.md) skills cover tool selection and setup. Cursor's `rules/box.mdc` remains always on. The repository holds no secrets. The Box MCP client ID is a public PKCE client ID, and Antigravity manages sign-in when the plugin connects to Box.
 
 To test from a local checkout with the [Antigravity CLI](https://antigravity.google/docs/cli/):
 
