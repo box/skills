@@ -13,7 +13,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Shorten Antigravity's always-on Box rule while retaining its confirmation requirements. Cursor's rule still uses `alwaysApply: true` and no longer declares an Antigravity trigger.
+- Put confirmation requirements for destructive actions, hub changes, and first file comments directly in `box-mcp` so they apply in every client that uses the skill.
+- Clarify skill descriptions to distinguish connector setup from first-use guidance, document comparison from proposal scoring, and generic checklists from clinical site readiness.
 - `fs-claim-snapshot` and `fs-underwriting-submission-review` move their output template, document-type list and document checklist into `references/` files, and the underwriting skill moves its saving steps there too. The rules, checks and edge cases are unchanged, and both skill bodies now fit Antigravity's 24,000-byte limit.
+- Move all 13 underwriting consistency checks into `references/consistency-checks.md` without changing them.
 
 ## [2.0.0] - 2026-12-14
 
