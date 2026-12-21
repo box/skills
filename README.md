@@ -110,7 +110,7 @@ The root `plugin.json` and `mcp.json` follow the [Agent Plugins specification](h
 
 ### Antigravity
 
-The Antigravity plugin manifest is `.antigravity-plugin/plugin.json`. Antigravity finds the shared `skills/` directory, `mcp_config.json`, and the files in `rules/` by where they sit at the plugin root. Antigravity loads the Box MCP guardrails from `rules/box.md` on demand (`model_decision`); Cursor's `rules/box.mdc` remains always on. Keep the guardrail text aligned across both files. The repository holds no secrets. The Box MCP client ID is a public PKCE client ID, and Antigravity manages sign-in when the plugin connects to Box.
+The Antigravity plugin manifest is `.antigravity-plugin/plugin.json`. Antigravity finds the shared `skills/` directory, `mcp_config.json`, and the files in `rules/` by where they sit at the plugin root. Antigravity always loads the short confirmation and scope rules in `rules/box.md`. The [Box MCP](skills/box-mcp/SKILL.md) and [Box CLI](skills/box-cli/SKILL.md) skills cover tool selection and setup. Cursor's `rules/box.mdc` remains always on. The repository holds no secrets. The Box MCP client ID is a public PKCE client ID, and Antigravity manages sign-in when the plugin connects to Box.
 
 To test from a local checkout with the [Antigravity CLI](https://antigravity.google/docs/cli/):
 
